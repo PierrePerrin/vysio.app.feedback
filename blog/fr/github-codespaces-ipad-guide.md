@@ -1,6 +1,7 @@
 ---
 title: "Guide complet GitHub Codespaces sur iPad (2026)"
 date: "2026-06-07"
+updated: "2026-12-27"
 description: "Pas à pas : configurez GitHub Codespaces, connectez-vous depuis votre iPad et contournez les limites du navigateur qui rendent le code pénible sur iPadOS."
 author: "Pierre Perrin"
 readTime: "7 min de lecture"
@@ -29,7 +30,7 @@ Votre iPad sert surtout d'écran et de clavier. C'est le Codespace qui fait le g
 
 ## Prérequis
 
-- Un compte GitHub (le plan gratuit inclut 60 heures-cœur par mois)
+- Un compte GitHub (le plan gratuit inclut 120 heures-cœur par mois, soit 60 heures sur une machine à 2 cœurs)
 - Un iPad sous iPadOS 18.6 ou ultérieur
 - Un clavier externe (fortement recommandé — le clavier à l'écran vous frustrera)
 - Vysio installé depuis l’App Store si vous voulez le flux iPad natif décrit plus bas
@@ -50,14 +51,14 @@ Les types de machines vont de 2 à 32 cœurs. Les machines plus puissantes conso
 
 ## Étape 2 : configurer votre conteneur de développement
 
-Un fichier `devcontainer.json` à la racine de votre dépôt indique à Codespaces quels outils installer automatiquement. Sans lui, vous obtenez un conteneur Ubuntu vide et devez tout installer manuellement à chaque fois.
+Un fichier `devcontainer.json`, dans un dossier `.devcontainer` de votre dépôt, indique à Codespaces quels outils installer automatiquement. Sans lui, vous obtenez un conteneur Ubuntu vide et devez tout installer manuellement à chaque fois.
 
 Voici un exemple minimal pour un projet Node.js :
 
 ```json
 {
   "name": "Node.js",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   "postCreateCommand": "npm install",
   "customizations": {
     "vscode": {
@@ -70,7 +71,7 @@ Voici un exemple minimal pour un projet Node.js :
 }
 ```
 
-Ajoutez ce fichier au dépôt, puis le prochain Codespace créé depuis ce projet pourra démarrer avec Node 20, vos dépendances npm installées et vos extensions préférées.
+Ajoutez ce fichier au dépôt, puis le prochain Codespace créé depuis ce projet pourra démarrer avec Node 24, vos dépendances npm installées et vos extensions préférées.
 
 La [spécification Dev Container](https://containers.dev) fournit des images pré-construites pour la plupart des langages et frameworks. Vous avez rarement besoin d'écrire un Dockerfile personnalisé.
 
@@ -94,7 +95,7 @@ Ces problèmes ne sont pas des bugs Safari. C'est le comportement normal d'un na
 
 Vysio est une application iPadOS native construite pour ce cas d'usage. Elle ouvre Codespaces dans une `WKWebView` configurée et ajoute les éléments natifs que Safari ne fournit pas pour ce flux de travail.
 
-**Installez Vysio** depuis l’App Store et connectez-vous avec votre compte GitHub via le flux OAuth. Votre jeton est stocké dans le trousseau Apple, chiffré et verrouillé derrière Face ID.
+**Installez Vysio** depuis l’App Store et connectez-vous avec votre compte GitHub via le flux OAuth. Votre jeton reste dans le trousseau Apple, sur votre appareil.
 
 **Ouvrez votre Codespace** en le sélectionnant depuis le tableau de bord natif. Vysio liste tous vos Codespaces avec leur état actuel — en cours, arrêté, ou en démarrage — et vous permet de les démarrer et arrêter sans ouvrir un navigateur.
 
@@ -107,7 +108,7 @@ Une fois que votre Codespace s'ouvre dans la vue éditeur de Vysio :
 
 Ces raccourcis passent directement à VS Code sans être interceptés par le navigateur.
 
-L'écran reste allumé pendant qu'un espace de travail est actif. Une compilation longue peut continuer pendant que vous lisez de la documentation ou vérifiez une API, et vous retrouvez le même terminal connecté en revenant.
+Avec **Garder l'écran allumé** (Vysio Pro), l'écran ne s'éteint pas tant qu'un espace de travail est ouvert. Une compilation longue peut continuer pendant que vous lisez de la documentation ou vérifiez une API, et vous retrouvez le même terminal connecté en revenant.
 
 ## Étape 5 : optimiser votre flux de travail
 
@@ -127,7 +128,7 @@ Arrêtez votre Codespace quand vous terminez de travailler pour éviter de conso
 
 ### Gérer les coûts
 
-Le plan gratuit GitHub inclut une allocation mensuelle d'heures-cœur et de stockage. Pour un usage occasionnel, cela peut suffire ; pour un usage quotidien, vérifiez vos paramètres de facturation avant de laisser tourner une grosse machine tout l'après-midi.
+Le plan gratuit de GitHub inclut 120 heures-cœur et 15 Go de stockage par mois. Pour un usage occasionnel, cela peut suffire ; pour un usage quotidien, vérifiez vos paramètres de facturation avant de laisser tourner une grosse machine tout l'après-midi.
 
 Arrêtez votre Codespace quand vous avez fini, et configurez un délai d'inactivité raisonnable dans GitHub. Les machines plus puissantes sont pratiques, mais elles consomment l'allocation plus vite.
 

@@ -1,6 +1,7 @@
 ---
 title: "Introducing Vysio: The Developer Browser for iPad"
 date: "2026-06-21"
+updated: "2026-12-27"
 description: "A practical look at the browser built for developers on iPad, with desktop-style navigation, an omnibar, Web Inspector, and remote workspaces."
 author: "Pierre Perrin"
 readTime: "4 min read"
@@ -12,7 +13,7 @@ readTime: "4 min read"
 
 I kept trying to make the iPad work as a real coding machine. The hardware was never the problem: an M-series iPad, a good screen, a Magic Keyboard, and a cellular connection are more than enough when the actual compute runs somewhere else.
 
-The web already contains much of a developer's workspace: documentation, dashboards, local tools, preview servers, GitHub Codespaces, Gitpod, and self-hosted `code-server` instances. On iPad, the missing piece was a browser designed around that work rather than around casual browsing.
+The web already contains much of a developer's workspace: documentation, dashboards, local tools, preview servers, GitHub Codespaces, and self-hosted `code-server` instances. On iPad, the missing piece was a browser designed around that work rather than around casual browsing.
 
 That is the gap **Vysio** is meant to close.
 
@@ -50,7 +51,7 @@ When a workspace is open, Vysio keeps the iPad awake. Long builds and test runs 
 GitHub OAuth tokens are stored in the Apple Keychain, protected by Face ID, Touch ID, or your iPad passcode. Vysio's server only completes the GitHub sign-in and never stores your token; after that, Vysio talks to the GitHub API directly from your device.
 
 ## Remote Workspaces, When You Need Them
-GitHub Codespaces, Gitpod, self-hosted `code-server` workspaces, `vscode.dev`, and `github.dev` sit alongside ordinary web tabs instead of defining the whole app. Open a workspace when it is time to code, inspect the page it produces, and arrange tabs or windows with Stage Manager or an external display.
+GitHub Codespaces, self-hosted `code-server` workspaces, `vscode.dev`, and `github.dev` sit alongside ordinary web tabs instead of defining the whole app. Open a workspace when it is time to code, inspect the page it produces, and arrange tabs or windows with Stage Manager or an external display.
 
 ---
 

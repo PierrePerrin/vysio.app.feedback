@@ -1,6 +1,7 @@
 ---
 title: "Magic Keyboard & GitHub Codespaces iPad Setup"
 date: "2026-05-31"
+updated: "2026-12-27"
 description: "How to set up a keyboard-first iPad development workflow with GitHub Codespaces, hardware keyboards, and shortcuts that actually reach your editor."
 author: "Pierre Perrin"
 readTime: "6 min read"
@@ -24,7 +25,7 @@ Usually the cleanest option if you own an iPad Pro. It connects via the Smart Co
 
 For development, the key advantage is that it has a full set of modifier keys — `Cmd`, `Option`, `Control`, `Shift` — and they behave exactly as you would expect from a Mac keyboard. Function keys are available via `Fn` combinations.
 
-The one omission that frustrates developers is the lack of a dedicated `Escape` key. In Vim mode or any terminal, `Escape` is constant. You can remap `Caps Lock` to `Escape` in iPadOS Settings under **General → Keyboard → Hardware Keyboard → Modifier Keys**.
+Check one key before you buy: `Escape`. In Vim mode or in a terminal, you press it all the time. The Magic Keyboards made for iPad Pro since 2024 have it, in a row of function keys; older ones don't. On those, `Caps Lock` can stand in: **Settings → General → Keyboard → Hardware Keyboard → Modifier Keys**.
 
 ### Apple Magic Keyboard (Universal)
 
@@ -55,13 +56,13 @@ The shortcuts they claim are exactly the ones you use most:
 | `Cmd + P` | Print dialog | Open file finder |
 | `Cmd + W` | Close browser tab | Close editor tab |
 | `Cmd + N` | New browser window | New file |
-| `Cmd + ,` | (varies) | Open settings |
+| `Cmd + F` | Find on Page | Find in file |
 
 This is not a VS Code bug. Safari is behaving as expected. It simply does not know you want to code.
 
 ## Fixing It: Native Keyboard Passthrough with Vysio
 
-Vysio solves this at the WebKit layer. Instead of running VS Code inside Safari, Vysio wraps it in a custom `WKWebView` configured to suppress system-level shortcut interception. Keyboard events pass directly to the web content before iPadOS can act on them.
+Vysio is a browser that leaves these keys alone. When the tab in front of you is a workspace, the shortcuts go straight to VS Code instead of being used by the browser.
 
 After installing Vysio and opening your Codespace through it, the common editor shortcuts work as intended:
 
@@ -83,7 +84,7 @@ Once keyboard passthrough works, focus on learning these. They cover most of a n
 - `Cmd + B` — Toggle sidebar
 - `` Ctrl + ` `` — Toggle integrated terminal
 - `Cmd + Shift + F` — Search across all files
-- `` ` `` — Switch between editor groups
+- `Cmd + \` — Split the editor in two
 
 ### Editing
 - `Cmd + D` — Select next occurrence of current word
@@ -110,7 +111,7 @@ If you use the Magic Keyboard with trackpad, these gestures speed up navigation 
 - **Two-finger scroll** in the file explorer to navigate quickly
 - **Click and drag** to select code — more precise than touch selection
 - **Two-finger click (right-click)** for context menus in the editor gutter
-- **Three-finger swipe up** to see all open windows (App Exposé)
+- **Three-finger swipe up, then pause** to see all open windows (App Switcher)
 
 The pointer model on iPadOS 17+ is good enough for daily development. It does not behave identically to macOS — hover states are slightly different, and some UI elements still feel sized for touch — but it is no longer the weak point of the setup.
 
@@ -127,9 +128,9 @@ You can save this layout using VS Code's built-in "Profiles" feature, so it rest
 
 ## External Display
 
-iPad Pro supports external displays via USB-C. If you connect a monitor, you get a second screen in Stage Manager. Vysio runs in its own Stage Manager window, so you can keep VS Code on your external display and use the iPad's built-in screen for documentation, terminal, or browser previews.
+iPad Pro supports external displays via USB-C. Turn on Windowed Apps or Stage Manager and the monitor becomes a second screen. Pull a tab out of Vysio and it gets a window of its own (Vysio Pro): VS Code on the monitor, and documentation, a terminal or a preview on the iPad.
 
-This is where the iPad Pro setup starts to feel less like a tablet compromise. The external display can run at its native resolution (up to 6K on Apple Studio Display), the trackpad controls both screens, and Vysio keeps your Codespace alive throughout.
+This is where the iPad Pro setup starts to feel less like a tablet compromise. The external display runs at its own resolution (5K on a Studio Display), the trackpad controls both screens, and each window stays connected to your Codespace.
 
 ## One Last Thing
 
