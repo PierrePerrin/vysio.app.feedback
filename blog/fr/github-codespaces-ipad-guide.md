@@ -1,15 +1,18 @@
 ---
-title: "Le guide complet de GitHub Codespaces sur iPad en 2026"
+title: "Guide complet GitHub Codespaces sur iPad (2026)"
 date: "2026-06-07"
 description: "Pas à pas : configurez GitHub Codespaces, connectez-vous depuis votre iPad et contournez les limites du navigateur qui rendent le code pénible sur iPadOS."
-image: "/vysio-ipad-editor.png"
 author: "Pierre Perrin"
 readTime: "7 min de lecture"
 ---
 
+> Lire cet article sur le site de Vysio : [vysio.app/fr/blog/github-codespaces-ipad-guide](https://vysio.app/fr/blog/github-codespaces-ipad-guide). Ceci en est une copie.
+
+> **Astuce :** Envie que vos raccourcis clavier fonctionnent enfin ? [Vysio](https://vysio.app/fr/features/remote-ide) ouvre GitHub Codespaces et VS Code sur iPad avec ⌘W, ⌘P et ⌘⇧P envoyés directement à votre éditeur, plus un inspecteur web intégré. [Télécharger gratuitement Vysio sur l’App Store](https://apps.apple.com/app/id6755116840).
+
 GitHub Codespaces est l'une des meilleures façons de coder depuis un iPad, parce que l'iPad n'a pas besoin d'exécuter le projet localement. Il doit surtout afficher l'éditeur, envoyer vos frappes clavier et garder une connexion stable à la machine qui travaille.
 
-Sur le papier, c'est simple. En pratique, le dernier mètre est le plus pénible : Safari, les raccourcis clavier, la mise en veille et les sessions GitHub. Ce guide présente une configuration réaliste pour utiliser Codespaces sur iPad, et les endroits où un client natif comme Vysio aide vraiment.
+Sur le papier, c'est simple. En pratique, ce sont les détails qui coincent : Safari, les raccourcis clavier, la mise en veille et les sessions GitHub. Ce guide présente une configuration réaliste pour utiliser Codespaces sur iPad, et les endroits où un client natif comme Vysio aide vraiment.
 
 ## Qu'est-ce que GitHub Codespaces ?
 
@@ -20,16 +23,16 @@ GitHub Codespaces est un environnement de développement cloud hébergé par Git
 - Du stockage persistant entre les sessions
 - Un environnement de développement pré-configuré basé sur le `devcontainer.json` de votre dépôt
 
-Pour les utilisateurs iPad, l'avantage critique est que votre iPad n'a qu'à afficher l'éditeur et envoyer des frappes clavier. Toute la compilation, l'installation de paquets et l'exécution se passe dans le cloud.
+Pour les utilisateurs iPad, l'avantage décisif est que votre iPad n'a qu'à afficher l'éditeur et envoyer des frappes clavier. Toute la compilation, l'installation de paquets et l'exécution se passent dans le cloud.
 
 Votre iPad sert surtout d'écran et de clavier. C'est le Codespace qui fait le gros du travail.
 
 ## Prérequis
 
 - Un compte GitHub (le plan gratuit inclut 60 heures-cœur par mois)
-- Un iPad sous iPadOS 17 ou ultérieur
+- Un iPad sous iPadOS 18.6 ou ultérieur
 - Un clavier externe (fortement recommandé — le clavier à l'écran vous frustrera)
-- Vysio installé depuis TestFlight si vous voulez le flux iPad natif décrit plus bas
+- Vysio installé depuis l’App Store si vous voulez le flux iPad natif décrit plus bas
 
 ## Étape 1 : créer votre premier Codespace
 
@@ -41,13 +44,13 @@ Une fois le provisionnement terminé, le navigateur ouvre votre Codespace dans u
 
 ### Choisir un type de machine
 
-Par défaut, GitHub fournit une machine 2 cœurs. Pour la plupart du développement web, c'est suffisant. Si vous travaillez avec de grandes bases de code, faites tourner plusieurs services ou faites quelque chose d'intensif en calcul, vous pouvez choisir une machine plus puissante en cliquant sur **Configure and create codespace** avant de confirmer.
+Par défaut, GitHub fournit une machine 2 cœurs. Pour la plupart du développement web, c'est suffisant. Si vous travaillez sur une grosse base de code, faites tourner plusieurs services ou lancez des traitements gourmands en calcul, vous pouvez choisir une machine plus puissante en cliquant sur **Configure and create codespace** avant de confirmer.
 
-Les types de machines vont de 2 à 32 cœurs. Les machines plus grandes coûtent plus d'heures-cœur, donc choisissez selon vos besoins réels.
+Les types de machines vont de 2 à 32 cœurs. Les machines plus puissantes consomment davantage d'heures-cœur, donc choisissez selon vos besoins réels.
 
 ## Étape 2 : configurer votre conteneur de développement
 
-Un fichier `devcontainer.json` à la racine de votre dépôt dit à Codespaces quels outils installer automatiquement. Sans lui, vous obtenez un conteneur Ubuntu vide et devez tout installer manuellement à chaque fois.
+Un fichier `devcontainer.json` à la racine de votre dépôt indique à Codespaces quels outils installer automatiquement. Sans lui, vous obtenez un conteneur Ubuntu vide et devez tout installer manuellement à chaque fois.
 
 Voici un exemple minimal pour un projet Node.js :
 
@@ -77,21 +80,21 @@ Ouvrez Safari sur votre iPad et naviguez vers `github.com`. Connectez-vous, ouvr
 
 Ça fonctionne. L'interface VS Code se charge, vous pouvez parcourir les fichiers, et l'édition basique est fonctionnelle.
 
-Voici où ça devient pénible :
+C'est là que ça se complique :
 
-**Conflits de raccourcis clavier.** Safari intercepte `Cmd + P` (imprimer), `Cmd + W` (fermer l'onglet), `Cmd + T` (nouvel onglet) et `Cmd + N` (nouvelle fenêtre) avant que VS Code puisse les recevoir. Ce ne sont pas des commandes rares. Ce sont celles qui servent à trouver des fichiers, fermer des éditeurs et ouvrir des terminaux.
+**Conflits de raccourcis clavier.** Safari intercepte `Cmd + P` (imprimer), `Cmd + W` (fermer l'onglet) et `Cmd + N` (nouvelle fenêtre) avant que VS Code puisse les recevoir. Ce ne sont pas des commandes rares. Ce sont celles qui servent à trouver des fichiers, fermer des éditeurs et créer des fichiers.
 
 **Mise en veille de l'écran.** iOS suspend agressivement les processus en arrière-plan. Si votre écran iPad s'éteint pendant une longue compilation ou exécution de tests, la connexion WebSocket à votre Codespace tombe. Quand vous rallumez l'écran, vous devez attendre la reconnexion avant de voir les résultats.
 
 **Stockage de session.** Safari stocke votre session GitHub comme un état de navigateur. C'est normal pour naviguer sur le web, mais moins agréable quand vous essayez d'utiliser Codespaces comme un outil de travail quotidien et que vous devez vous reconnecter au mauvais moment.
 
-Ces problèmes ne sont pas des bugs Safari. C'est le comportement normal d'un navigateur dans un usage qui attend les réflexes d'un éditeur de bureau.
+Ces problèmes ne sont pas des bugs Safari. C'est le comportement normal d'un navigateur, utilisé ici là où l'on attend les réflexes d'un éditeur de bureau.
 
 ## Étape 4 : se connecter avec Vysio — la méthode native
 
 Vysio est une application iPadOS native construite pour ce cas d'usage. Elle ouvre Codespaces dans une `WKWebView` configurée et ajoute les éléments natifs que Safari ne fournit pas pour ce flux de travail.
 
-**Installez Vysio** depuis TestFlight (lien sur la page d'accueil Vysio) et connectez-vous avec votre compte GitHub via le flux OAuth. Votre token est stocké dans le trousseau Apple, chiffré et verrouillé derrière Face ID.
+**Installez Vysio** depuis l’App Store et connectez-vous avec votre compte GitHub via le flux OAuth. Votre jeton est stocké dans le trousseau Apple, chiffré et verrouillé derrière Face ID.
 
 **Ouvrez votre Codespace** en le sélectionnant depuis le tableau de bord natif. Vysio liste tous vos Codespaces avec leur état actuel — en cours, arrêté, ou en démarrage — et vous permet de les démarrer et arrêter sans ouvrir un navigateur.
 
@@ -99,7 +102,7 @@ Une fois que votre Codespace s'ouvre dans la vue éditeur de Vysio :
 
 - `Cmd + P` ouvre le sélecteur de fichiers de VS Code
 - `Cmd + W` ferme l'onglet éditeur actif
-- `Cmd + T` ouvre un nouveau terminal (si configuré dans VS Code)
+- `` Ctrl + ` `` affiche ou masque le terminal intégré
 - `Cmd + Shift + P` ouvre la palette de commandes
 
 Ces raccourcis passent directement à VS Code sans être interceptés par le navigateur.
@@ -116,9 +119,9 @@ L'écran reste allumé pendant qu'un espace de travail est actif. Une compilatio
 
 Quand votre serveur de développement démarre (disons sur le port 3000), Codespaces crée automatiquement un port transféré. Vous pouvez ouvrir l'URL de prévisualisation — au format `https://<nom-codespace>-3000.app.github.dev` — directement dans un onglet de navigateur ou dans une prévisualisation de port Vysio.
 
-### Persister l'environnement entre les sessions
+### Retrouver son environnement d'une session à l'autre
 
-Codespaces sauvegarde vos fichiers ouverts et l'historique du terminal entre les sessions. Quand vous arrêtez un Codespace et le redémarrez plus tard, vous revenez approximativement là où vous étiez. C'est différent de reconstruire le conteneur — une reconstruction repart de zéro mais ré-exécute les étapes de configuration de votre `devcontainer.json`.
+Codespaces sauvegarde vos fichiers ouverts et l'historique du terminal entre les sessions. Quand vous arrêtez un Codespace et le redémarrez plus tard, vous retrouvez à peu près votre travail là où vous l'aviez laissé. C'est différent de reconstruire le conteneur — une reconstruction repart de zéro mais ré-exécute les étapes de configuration de votre `devcontainer.json`.
 
 Arrêtez votre Codespace quand vous terminez de travailler pour éviter de consommer des heures-cœur. GitHub arrêtera aussi automatiquement les Codespaces inactifs après un délai configurable (30 minutes par défaut).
 
@@ -132,6 +135,6 @@ Arrêtez votre Codespace quand vous avez fini, et configurez un délai d'inactiv
 
 Avec un Codespace configuré pour votre projet et Vysio qui gère la connexion depuis l'iPad, l'ensemble cesse de ressembler à un bricolage dans le navigateur et commence à ressembler à un vrai environnement de développement.
 
-Votre clavier fonctionne. Votre écran reste allumé. Vos identifiants sont sécurisés. Votre code vit dans un vrai conteneur Linux avec de vrais outils.
+Votre clavier fonctionne. Votre écran reste allumé. Vos identifiants sont sécurisés. Votre code tourne dans un vrai conteneur Linux avec de vrais outils.
 
-Si vous voulez l'essayer, rejoignez la bêta TestFlight de Vysio depuis la page d'accueil.
+Si vous voulez l’essayer, [téléchargez Vysio](https://apps.apple.com/app/id6755116840) depuis l’App Store.

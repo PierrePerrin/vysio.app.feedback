@@ -3,6 +3,9 @@ contact_links:
   - name: 💬 Not a bug? Use Discussions
     url: https://github.com/PierrePerrin/vysio.app.feedback/discussions
     about: Questions, feature requests, ideas, and other non-bug feedback belong in Discussions.
-  - name: 🌐 Vysio website
-    url: https://vysio.app
-    about: Product updates and official links.
+  - name: 🧰 Set up your own code-server
+    url: https://github.com/PierrePerrin/vysio.app.templates
+    about: Ready-made setups to use with Vysio, and what to check when the editor stays blank.
+  - name: 🌐 Vysio support
+    url: https://vysio.app/en/support
+    about: Help with sign-in, keyboards and connections, and our e-mail address.

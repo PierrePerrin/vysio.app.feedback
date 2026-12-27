@@ -1,76 +1,49 @@
-# Contributing to Vysio Feedback
+# Sharing feedback on Vysio
 
-Thanks for helping improve **Vysio**!  
-This repository is focused on **community feedback**, **bug tracking**, and **feature requests**.
+Thanks for helping make **Vysio** better! This repository holds feedback and bug reports. The app's code isn't here.
 
-## What to use this repo for
+## Where to post
 
-- Reporting reproducible bugs
-- Suggesting product improvements
-- Sharing workflow pain points for iPad development
-- Discussing roadmap priorities
+| You have | Post it in |
+| --- | --- |
+| Something broken | [A bug report](https://github.com/PierrePerrin/vysio.app.feedback/issues/new?template=bug_report.yml) |
+| An idea | [Discussions › Ideas](https://github.com/PierrePerrin/vysio.app.feedback/discussions/new?category=ideas) |
+| A question, or anything else | [Discussions](https://github.com/PierrePerrin/vysio.app.feedback/discussions) |
+| A security problem | [A private e-mail](./SECURITY.md), never here |
 
-## Before opening a new issue
+## Before you post
 
-1. Search existing issues first to avoid duplicates.
-2. Confirm you are using the latest TestFlight build (if applicable).
-3. Gather key details (device model, iPadOS version, provider, logs/screenshots).
-4. Keep one issue per problem/request.
+1. Update Vysio from the App Store (or TestFlight, if you test there). It may already be fixed: see [what's new](https://vysio.app/en/changelog).
+2. Search the [issues](https://github.com/PierrePerrin/vysio.app.feedback/issues?q=is%3Aissue) and [discussions](https://github.com/PierrePerrin/vysio.app.feedback/discussions) for the same subject.
+3. Post one problem or idea at a time.
+4. Remove passwords, private addresses and anything personal from your text and screenshots. Everything here is public.
 
-## Bug report quality checklist
+## A good bug report
 
-A great bug report includes:
+Only "What isn't working?" is required. These help the most:
 
-- Clear title and concise summary
-- Expected behavior vs actual behavior
-- Reproducible steps
-- Environment details:
-  - Vysio app version / TestFlight build
-  - iPad model
-  - iPadOS version
-  - Provider (Codespaces, code-server, Gitpod, custom)
-- Attachments (screenshots, screen recordings, logs if available)
+- What you did, what you expected, and what happened instead
+- Your device and its iOS or iPadOS version
+- Vysio's version, in **Settings › About**
+- Where it happened: a normal web page, GitHub Codespaces, `code-server`, `vscode.dev` or an SSH terminal
+- A screenshot or a screen recording
 
-## Feature request quality checklist
+## A good idea
 
-A strong feature request includes:
+Tell us what you're trying to do and what gets in the way. That matters more than the solution.
 
-- Problem statement (“What workflow pain are you solving?”)
-- Proposed solution
-- Alternatives considered
-- Impact and priority
-- Scope (single-user convenience vs broad community value)
+## What the labels mean
 
-## Labels and triage
+- `needs-triage`: we haven't sorted it yet
+- `bug`: something doesn't work as it should
+- `enhancement`: a new feature or an improvement
+- `documentation`: something to explain better
+- `feedback`: sent from the app
+- `wip`: we're working on it
+- `duplicate`: already reported elsewhere
 
-Maintainers may apply labels such as:
+We read everything. An answer can take a few days.
 
-- `bug`
-- `feature`
-- `needs-triage`
-- `needs-info`
-- `duplicate`
-- `planned`
-- `in-progress`
-- `released`
+## Be kind
 
-Issues missing required details may be marked `needs-info`.
-
-## Response expectations
-
-We read all feedback, but response times may vary depending on:
-- Severity
-- Reproducibility
-- Current roadmap priorities
-
-High-signal reports help us act faster.
-
-## Security issues
-
-Please **do not** post sensitive security vulnerabilities publicly.  
-Instead, contact the team privately (add your security email here, e.g. `security@vysio.app`).
-
-## Community conduct
-
-Be respectful and constructive.  
-Harassment, spam, and abusive behavior may lead to moderation actions.
+Harassment, spam and abuse are removed.

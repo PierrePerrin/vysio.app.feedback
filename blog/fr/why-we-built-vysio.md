@@ -1,15 +1,18 @@
 ---
-title: "Pourquoi nous avons créé Vysio : l'expérience développeur sur iPad méritait mieux"
+title: "Pourquoi nous avons créé Vysio : un navigateur pour développeurs sur iPad"
 date: "2026-06-14"
-description: "L'histoire derrière Vysio : pourquoi coder sur iPad fonctionnait presque, où le navigateur bloquait, et pourquoi nous avons construit un client natif."
-image: "/vysio-ipad-editor.png"
+description: "Pourquoi nous avons créé Vysio, un navigateur iPad avec inspection web, commandes et espaces de développement distants."
 author: "Pierre Perrin"
 readTime: "5 min de lecture"
 ---
 
+> Lire cet article sur le site de Vysio : [vysio.app/fr/blog/why-we-built-vysio](https://vysio.app/fr/blog/why-we-built-vysio). Ceci en est une copie.
+
+> **Mise à jour :** Vysio est désormais un navigateur pour développeurs sur iPhone et iPad, avec un inspecteur web intégré en plus de la prise en charge des IDE distants. Les favoris et l'historique se synchronisent entre vos appareils via iCloud. [Découvrez pourquoi Vysio devient un navigateur pour développeurs](https://vysio.app/fr/blog/why-vysio-is-becoming-a-developer-browser).
+
 Il existe une frustration bien particulière que seuls les développeurs connaissent : quand le bon outil existe presque.
 
-Depuis deux ans, j'essaie de faire de mon iPad mon principal outil de développement. Pas parce que c'est à la mode. Parce qu'un iPad Pro avec une puce M4, une connexion cellulaire et un Magic Keyboard est sincèrement le meilleur ordinateur portable que j'aie jamais eu. Il est léger, silencieux, son écran est excellent et sa batterie tient toute la journée.
+Depuis deux ans, j'essaie de faire de mon iPad mon principal outil de développement. Pas parce que c'est à la mode. Parce qu'un iPad Pro avec une puce M4, une connexion cellulaire et un Magic Keyboard est tout simplement le meilleur ordinateur portable que j'aie jamais eu. Il est léger, silencieux, son écran est excellent et sa batterie tient toute la journée.
 
 Le matériel était prêt. Le logiciel ne l'était pas.
 
@@ -19,12 +22,12 @@ GitHub Codespaces aurait dû régler le problème. La puissance de l'environneme
 
 "N'importe quel appareil" — y compris l'iPad.
 
-J'ai donc essayé. J'ai ouvert `github.dev` dans Safari. Ça a chargé. Ça avait l'air bien. Et puis j'ai commencé à vraiment écrire du code.
+J'ai donc essayé. J'ai ouvert `github.dev` dans Safari. La page s'est chargée. Tout avait l'air normal. Et puis j'ai commencé à vraiment écrire du code.
 
 En cinq minutes, j'avais :
 - Déclenché une boîte de dialogue d'impression Safari en essayant d'ouvrir un fichier avec `Cmd + P`
 - Fermé accidentellement mon onglet de navigation en essayant de fermer un onglet d'éditeur avec `Cmd + W`
-- Perdu ma connexion Codespace alors que l'écran iPad s'était mis en veille pendant une compilation longue
+- Perdu ma connexion Codespace parce que l'écran de l'iPad s'était mis en veille pendant une longue compilation
 
 Le troisième problème était le plus décourageant. La compilation était presque terminée. J'ai regardé ailleurs pendant trente secondes. Quand je suis revenu, la connexion WebSocket était morte et j'ai dû relancer la compilation.
 
@@ -34,42 +37,42 @@ La première étape évidente était de chercher une application existante. Quel
 
 Il n'y avait rien. Pas vraiment.
 
-Il y avait des clients SSH, qui résolvent un problème différent. Il y avait des éditeurs généralistes. Il y avait des expériences et des raccourcis partagés sur Reddit. Je n'ai pas trouvé d'outil qui traite l'iPad comme un vrai client pour les outils que j'utilisais déjà : Codespaces, VS Code, les raccourcis clavier matériels et l'authentification GitHub sécurisée.
+Il y avait des clients SSH, qui résolvent un problème différent. Il y avait des éditeurs généralistes. Il y avait des bidouilles et des astuces partagées sur Reddit. Je n'ai pas trouvé d'outil qui traite l'iPad comme un vrai client pour les outils que j'utilisais déjà : Codespaces, VS Code, les raccourcis clavier matériels et l'authentification GitHub sécurisée.
 
 On l'a donc construit.
 
 ## Les décisions qui ont façonné Vysio
 
-**Aucun backend. Jamais.**
+**Vos jetons restent sur votre iPad.**
 
-La première décision de conception était la plus importante : Vysio ne toucherait jamais vos jetons GitHub sur un serveur que nous contrôlons. Votre jeton OAuth vit dans le Trousseau Apple sur votre appareil, protégé par Face ID. Les connexions à l'API GitHub sont établies directement depuis votre iPad. Nous n'avons aucun serveur qui pourrait être compromis, aucune base de données qui pourrait exposer vos identifiants.
+La première décision de conception était la plus importante : Vysio ne stockerait jamais vos jetons GitHub sur un serveur que nous contrôlons. Votre jeton OAuth est stocké dans le trousseau d’Apple sur votre appareil, et vous pouvez verrouiller l’app par Face ID. Notre serveur se contente de finaliser la connexion à GitHub et vous renvoie aussitôt le jeton ; ensuite, toutes les requêtes GitHub partent directement de votre iPad. L’omnibar IA, optionnel et ajouté plus tard, s’appuie sur un petit service Vysio qui ne reçoit jamais votre code ni vos jetons.
 
 Ce n'était pas une fonctionnalité. C'était une contrainte que nous nous sommes imposée avant d'écrire la moindre ligne de code.
 
-**WKWebView configuré pour les développeurs, pas pour les consommateurs.**
+**Un navigateur configuré pour les développeurs, pas seulement pour le grand public.**
 
-La deuxième décision était technique. Nous ne voulions pas d'une simple enveloppe qui ouvre une URL. Nous avons configuré une couche `WKWebView` pour que les raccourcis de l'éditeur atteignent le contenu web au lieu d'être avalés par des commandes de navigateur. `Cmd + W`, `Cmd + P`, `Cmd + T`, `Cmd + N` — tous passent à l'éditeur.
+La deuxième décision était technique. Nous ne voulions pas d'une simple coquille qui ouvre une URL. Nous avons construit un véritable navigateur avec onglets, navigation de bureau, omnibar pour les URL et les commandes, et inspecteur web intégré. Sa couche `WKWebView` reste configurée pour que les raccourcis atteignent les espaces distants au lieu d'être interceptés par Safari.
 
 **Écran actif, connexion maintenue.**
 
-Nous avons implémenté un verrou de veille pour que Vysio maintienne l'affichage de votre iPad allumé quand un espace de travail est ouvert. Les compilations longues et les suites de tests ne dépendent plus d'un tapotement régulier sur l'écran.
+Tant qu'un espace de travail est ouvert, Vysio empêche l'écran de l'iPad de se mettre en veille. Les compilations longues et les suites de tests ne dépendent plus d'un tapotement régulier sur l'écran.
 
-**Tableau de bord natif, pas un onglet de navigateur.**
+**Les espaces distants au cœur de l'app.**
 
-L'expérience de gestion des Codespaces — lister vos espaces de travail, voir leur état, les démarrer et les arrêter — se passe dans une interface SwiftUI native. Vous voyez vos Codespaces dès l'ouverture de l'application, avec leur statut actuel, avant même d'ouvrir un éditeur.
+La gestion des Codespaces — lister vos espaces, voir leur état, les démarrer et les arrêter — se déroule dans une interface SwiftUI native. Mais Codespaces n'est qu'une partie de Vysio : documentation, tableaux de bord, serveurs de prévisualisation et pages en cours de création cohabitent dans le même navigateur pensé pour les développeurs.
 
-## Ce que Vysio n'est pas
+## Ce que Vysio est devenu
 
-On nous demande souvent : "Est-ce que Vysio peut faire tourner un code-server local ?" ou "A-t-il un terminal intégré ?" La réponse est non, et c'est intentionnel.
+Vysio est né d'une question précise : comment rendre les environnements de développement distants naturels sur iPad ? En y répondant, un besoin plus large est apparu. Les développeurs doivent aussi consulter de la documentation, ouvrir des outils locaux, inspecter des pages, modifier du CSS, surveiller le réseau et lancer des commandes sans jongler entre plusieurs applications.
 
-Vysio est un client natif pour les environnements de développement distants. Le calcul se passe dans le cloud. Vysio est la fenêtre par laquelle vous y accédez, et il rend cette fenêtre aussi propre et fiable que possible sur iPad.
+Aujourd'hui, Vysio est d'abord un navigateur pour développeurs. Son inspecteur web et son omnibar intègrent la navigation au cycle de développement, tandis que la gestion native de Codespaces et les IDE distants restent de vrais éléments différenciateurs.
 
 Nous n'essayons pas de reproduire un Mac. Nous essayons de faire fonctionner l'iPad correctement avec les outils que les développeurs utilisent déjà.
 
 ## Où nous en sommes
 
-Vysio est en bêta privée. Le retour le plus utile jusqu'ici est simple : quand le navigateur arrête de voler les raccourcis et de perdre la connexion, coder sur iPad commence à devenir normal.
+Pendant les tests, le retour le plus utile jusqu'ici est simple : quand le navigateur arrête de voler les raccourcis et de perdre la connexion, coder sur iPad devient enfin naturel.
 
-Nous préparons une version publique TestFlight suivie d'une soumission sur l'App Store. Si vous souhaitez être parmi les premiers à l'essayer, rejoignez la liste d'attente sur notre page d'accueil.
+Vysio est désormais disponible sur l’App Store. Si vous souhaitez l’essayer, [téléchargez gratuitement Vysio sur l’App Store](https://apps.apple.com/app/id6755116840).
 
-L'expérience développeur sur iPad méritait mieux. C'est exactement le rôle de Vysio.
+Les développeurs sur iPad méritaient mieux. C'est précisément ce que Vysio veut leur offrir.

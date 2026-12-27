@@ -1,13 +1,21 @@
 ---
-title: "The complete guide to GitHub Codespaces on iPad in 2026"
+title: "GitHub Codespaces on iPad: Complete Setup Guide"
 date: "2026-06-07"
 description: "Step-by-step: set up GitHub Codespaces, connect from your iPad, and work around the browser limitations that make iPadOS coding awkward."
-image: "/vysio-ipad-editor.png"
 author: "Pierre Perrin"
 readTime: "7 min read"
 ---
 
+> Read this article on the Vysio website: [vysio.app/en/blog/github-codespaces-ipad-guide](https://vysio.app/en/blog/github-codespaces-ipad-guide). This is a copy of it.
+
+> **Tip:** Want your keyboard shortcuts to just work? [Vysio](https://vysio.app/en/features/remote-ide) opens GitHub Codespaces and VS Code on iPad with ⌘W, ⌘P and ⌘⇧P going straight to your editor, plus a built-in Web Inspector. [Download Vysio free on the App Store](https://apps.apple.com/app/id6755116840).
+
 GitHub Codespaces is one of the better ways to code from an iPad because the iPad does not have to run the project locally. It only has to render the editor, send your keystrokes, and keep a stable connection to the machine doing the work.
+
+> **Quick Summary:**
+> - **Architecture**: Remote cloud container (Linux, Docker, full terminal) accessed via iPad.
+> - **Primary Challenge**: Safari on iPadOS hijacks shortcuts (`Cmd+W` closes browser tabs) and sleeps background connections.
+> - **Optimal Solution**: Use **Vysio** (native iPadOS client) or a dedicated web container to gain full fullscreen focus, hardware shortcut passthrough, and Face ID token security.
 
 That sounds simple. The rough part is the last mile: Safari, keyboard shortcuts, screen sleep, and session handling. This guide walks through a practical setup for Codespaces on iPad and where a native client like Vysio helps.
 
@@ -27,9 +35,9 @@ Your iPad becomes the screen and keyboard. The Codespace does the heavy lifting.
 ## Prerequisites
 
 - A GitHub account (free tier includes 60 core-hours per month)
-- An iPad running iPadOS 17 or later
+- An iPad running iPadOS 18.6 or later
 - An external keyboard (strongly recommended — the on-screen keyboard will frustrate you)
-- Vysio installed from TestFlight if you want the native iPad workflow described below
+- Vysio installed from the App Store if you want the native iPad workflow described below
 
 ## Step 1: Create Your First Codespace
 
@@ -79,7 +87,7 @@ It works. The VS Code interface loads, you can browse files, and basic editing i
 
 Here is where it starts to get annoying:
 
-**Keyboard shortcut conflicts.** Safari intercepts `Cmd + P` (print), `Cmd + W` (close tab), `Cmd + T` (new tab), and `Cmd + N` (new window) before VS Code can receive them. Those are not obscure commands. They are how you find files, close editors, and open terminals.
+**Keyboard shortcut conflicts.** Safari intercepts `Cmd + P` (print), `Cmd + W` (close tab), and `Cmd + N` (new window) before VS Code can receive them. Those are not obscure commands. They are how you find files, close editors, and create new files.
 
 **Screen sleep.** iOS aggressively suspends background processes. If your iPad screen goes off during a long build or test run, the WebSocket connection to your Codespace drops. When you wake the screen, you need to wait for reconnection before you can see results.
 
@@ -89,9 +97,9 @@ These issues are not Safari bugs. They are normal browser behavior showing up in
 
 ## Step 4: Connect with Vysio — The Native Route
 
-Vysio is a native iPadOS app built for this use case. It wraps Codespaces in a configured `WKWebView` and adds the native pieces Safari does not provide for this workflow.
+Vysio is a native app for iPhone and iPad, built for this use case. It wraps Codespaces in a configured `WKWebView` and adds the native pieces Safari does not provide for this workflow.
 
-**Install Vysio** from TestFlight (link on the Vysio homepage) and sign in with your GitHub account using the OAuth flow. Your token is stored in the Apple Keychain, encrypted and locked behind Face ID.
+**Install Vysio** from the App Store (link on the Vysio homepage) and sign in with your GitHub account using the OAuth flow. Your token is stored in the Apple Keychain, encrypted and locked behind Face ID.
 
 **Open your Codespace** by selecting it from the native dashboard. Vysio lists all your Codespaces with their current status — running, stopped, or starting — and lets you start and stop them without opening a browser.
 
@@ -99,7 +107,7 @@ Once your Codespace opens in Vysio's editor view:
 
 - `Cmd + P` opens VS Code's file finder
 - `Cmd + W` closes the active editor tab
-- `Cmd + T` opens a new terminal (if configured in VS Code)
+- `` Ctrl + ` `` toggles the integrated terminal
 - `Cmd + Shift + P` opens the command palette
 
 Those shortcuts pass directly to VS Code without being intercepted by the browser.
@@ -134,4 +142,4 @@ With a Codespace configured for your project and Vysio handling the connection f
 
 Your keyboard works. Your screen stays on. Your credentials are secure. Your code lives in a real Linux container with real tools.
 
-If you want to try it, join the Vysio TestFlight beta from the homepage.
+If you want to try it, [download Vysio](https://apps.apple.com/app/id6755116840) from the App Store.

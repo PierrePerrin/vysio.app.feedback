@@ -1,15 +1,18 @@
 ---
-title: "Coder sur iPad : exécuter VS Code et GitHub Codespaces dans un client natif"
+title: "Découvrez Vysio : le navigateur des développeurs sur iPad"
 date: "2026-06-21"
-description: "Pourquoi Safari complique l'usage de Codespaces sur iPad, et ce que Vysio change pour les raccourcis, la veille et les identifiants GitHub."
-image: "/vysio-ipad-editor.png"
+description: "Découvrez le navigateur conçu pour les développeurs sur iPad, avec navigation de bureau, omnibar, inspecteur web et espaces de travail distants."
 author: "Pierre Perrin"
 readTime: "4 min de lecture"
 ---
 
+> Lire cet article sur le site de Vysio : [vysio.app/fr/blog/introducing-vysio](https://vysio.app/fr/blog/introducing-vysio). Ceci en est une copie.
+
+> **Mise à jour :** Vysio fonctionne désormais aussi sur iPhone, et vos favoris et votre historique se synchronisent entre vos appareils via iCloud.
+
 J'ai longtemps essayé d'utiliser l'iPad comme vraie machine de développement. Le matériel n'était pas le problème : une puce Apple Silicon, un bel écran, un Magic Keyboard et une bonne connexion suffisent largement quand le calcul tourne ailleurs.
 
-Avec GitHub Codespaces, Gitpod ou une instance `code-server`, tout devrait donc être simple. L'éditeur se charge bien. Puis les petits problèmes de navigateur commencent à s'accumuler.
+Le web contient déjà une grande partie de l'environnement du développeur : documentation, tableaux de bord, outils locaux, serveurs de prévisualisation, GitHub Codespaces, Gitpod et instances `code-server`. Sur iPad, il manquait un navigateur pensé pour ce travail plutôt que pour la simple consultation.
 
 C'est précisément là que **Vysio** intervient.
 
@@ -32,22 +35,25 @@ Pour piloter vos Codespaces proprement, une application doit conserver des ident
 
 ## Ce que Vysio fait autrement
 
-Vysio est une application iPad native construite autour d'une vue WebKit configurée pour ce cas d'usage. L'objectif est volontairement précis : rendre VS Code distant et Codespaces utilisables sur iPad, sans ajouter de serveur entre votre appareil et GitHub.
+Vysio est un navigateur natif pour développeurs sur iPad. Il réunit des onglets familiers, une navigation digne d'un ordinateur, une omnibar pour les URL et les commandes, ainsi qu'un inspecteur web intégré. VS Code distant et Codespaces restent au cœur de l'app, sans serveur supplémentaire entre votre appareil et GitHub.
+
+### Naviguer, inspecter et lancer des commandes
+Ouvrez documentation, tableaux de bord, serveurs de développement locaux ou n'importe quel site dans des onglets classiques. L'inspecteur web intégré permet d'examiner le DOM, de modifier le CSS en direct, d'utiliser la console et d'analyser le réseau sans quitter Vysio. L'omnibar rassemble navigation et commandes de développement.
 
 ### Raccourcis transmis à l'éditeur
-Vysio configure sa couche WebKit pour que les raccourcis courants arrivent dans l'espace de travail distant. `Cmd + W`, `Cmd + N`, `Cmd + T` et `Cmd + P` sont transmis à VS Code au lieu d'être traités comme des commandes de navigateur.
+Vysio configure sa couche WebKit pour que les raccourcis courants arrivent dans l'espace de travail distant. `Cmd + W`, `Cmd + N`, `Cmd + Shift + P` et `Cmd + P` sont transmis à VS Code au lieu d'être traités comme des commandes de navigateur. Cela vaut dans chaque onglet d'espace de travail : GitHub Codespaces, `code-server`, `vscode.dev` et `github.dev`.
 
-### Verrouillage de la mise en veille
-Lorsque vous travaillez dans un espace, Vysio empêche l'iPad de se mettre en veille. Vos compilations longues se terminent sans interruption et vos connexions sockets restent stables.
+### Pas de mise en veille
+Lorsque vous travaillez dans un espace, Vysio empêche l'iPad de se mettre en veille. Vos compilations longues se terminent sans interruption et vos connexions WebSocket restent stables. L'écran toujours allumé fait partie de Vysio Pro.
 
 ### Identifiants dans le Trousseau Apple
-Vos jetons GitHub sont stockés dans le Trousseau d'accès Apple, protégés par Face ID, Touch ID ou le code de l'iPad. Vysio communique directement avec les API de GitHub depuis votre appareil, sans serveur Vysio au milieu.
+Vos jetons GitHub sont stockés dans le Trousseau d’accès Apple, protégés par Face ID, Touch ID ou le code de l’iPad. Le serveur de Vysio se contente de finaliser la connexion à GitHub, sans jamais conserver votre jeton ; ensuite, Vysio communique directement avec les API de GitHub depuis votre appareil.
 
-### Plus de place pour l'éditeur
-Sans barre d'adresse, onglets de navigateur ni commandes de navigation, l'éditeur récupère beaucoup plus d'espace. Avec Stage Manager ou un écran externe, l'ensemble se rapproche d'un vrai poste de travail concentré.
+### Des espaces de travail distants quand vous en avez besoin
+GitHub Codespaces, Gitpod, les instances `code-server` auto-hébergées, `vscode.dev` et `github.dev` côtoient vos onglets web habituels, sans accaparer toute l'application. Ouvrez un espace pour coder, inspectez la page produite, puis organisez vos onglets et fenêtres avec Stage Manager ou un écran externe.
 
 ---
 
 ## Essayer Vysio
 
-Vysio est actuellement disponible en bêta privée TestFlight. Si vous voulez essayer Codespaces sur iPad sans vous battre avec les raccourcis de Safari, inscrivez-vous sur la page d'accueil et je vous enverrai une invitation lors des prochaines ouvertures.
+Vysio est désormais disponible sur l’App Store. Si vous voulez essayer un navigateur pensé pour les développeurs sur iPad, [téléchargez Vysio](https://apps.apple.com/app/id6755116840) sur iPhone ou iPad.
