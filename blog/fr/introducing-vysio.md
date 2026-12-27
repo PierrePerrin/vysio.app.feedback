@@ -48,7 +48,7 @@ Vysio configure sa couche WebKit pour que les raccourcis courants arrivent dans 
 Lorsque vous travaillez dans un espace, Vysio empêche l'iPad de se mettre en veille. Vos compilations longues se terminent sans interruption et vos connexions WebSocket restent stables. L'écran toujours allumé fait partie de Vysio Pro.
 
 ### Identifiants dans le Trousseau Apple
-Vos jetons GitHub sont stockés dans le Trousseau d’accès Apple, protégés par Face ID, Touch ID ou le code de l’iPad. Le serveur de Vysio se contente de finaliser la connexion à GitHub, sans jamais conserver votre jeton ; ensuite, Vysio communique directement avec les API de GitHub depuis votre appareil.
+Votre jeton GitHub reste dans le trousseau Apple, sur votre appareil. Le serveur de Vysio se contente de finaliser la connexion à GitHub, sans jamais conserver votre jeton ; ensuite, Vysio communique directement avec les API de GitHub depuis votre appareil.
 
 ## Des espaces de travail distants quand vous en avez besoin
 GitHub Codespaces, les instances `code-server` auto-hébergées, `vscode.dev` et `github.dev` côtoient vos onglets web habituels, sans accaparer toute l'application. Ouvrez un espace pour coder, inspectez la page produite, puis organisez vos onglets et fenêtres avec Stage Manager ou un écran externe.

@@ -47,7 +47,7 @@ Vysio runs on iPhone and iPad, with iOS or iPadOS 18.6 or later.
 - 🔗 **Your own server** *(Pro)*: open `code-server` or another web IDE like an app, with VS Code's shortcuts.
 - ⌨️ **SSH terminals**: type an `ssh` command in the address bar, and the terminal opens in a tab.
 
-The free version includes one GitHub Codespace and one saved SSH server. **Vysio Pro** adds the features marked above, more Codespaces and servers, several windows on iPad, Face ID locking, Shortcuts and Keep Awake.
+The free version includes one GitHub Codespace and one saved SSH server. **Vysio Pro** adds the features marked above, more Codespaces and servers, several windows on iPad, a Face ID lock for each workspace, Shortcuts and Keep Awake.
 
 <div align="center">
   <img src="assets/vysio-remote-ide.webp" alt="VS Code in a Vysio tab on iPad" width="45%" />

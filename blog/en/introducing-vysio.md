@@ -48,7 +48,7 @@ Vysio configures its WebKit layer so common editor shortcuts reach the remote wo
 When a workspace is open, Vysio keeps the iPad awake. Long builds and test runs are much less likely to be interrupted by the device going idle. Screen wake lock is part of Vysio Pro.
 
 ### Tokens in Keychain
-GitHub OAuth tokens are stored in the Apple Keychain, protected by Face ID, Touch ID, or your iPad passcode. Vysio's server only completes the GitHub sign-in and never stores your token; after that, Vysio talks to the GitHub API directly from your device.
+Your GitHub token stays in the Apple Keychain, on your device. Vysio's server only completes the GitHub sign-in and never stores your token; after that, Vysio talks to the GitHub API directly from your device.
 
 ## Remote Workspaces, When You Need Them
 GitHub Codespaces, self-hosted `code-server` workspaces, `vscode.dev`, and `github.dev` sit alongside ordinary web tabs instead of defining the whole app. Open a workspace when it is time to code, inspect the page it produces, and arrange tabs or windows with Stage Manager or an external display.

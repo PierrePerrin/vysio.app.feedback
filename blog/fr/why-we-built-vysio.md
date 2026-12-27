@@ -45,7 +45,7 @@ On l'a donc construit.
 
 **Vos jetons restent sur votre iPad.**
 
-La première décision de conception était la plus importante : Vysio ne stockerait jamais vos jetons GitHub sur un serveur que nous contrôlons. Votre jeton OAuth est stocké dans le trousseau d’Apple sur votre appareil, et vous pouvez verrouiller l’app par Face ID. Notre serveur se contente de finaliser la connexion à GitHub et vous renvoie aussitôt le jeton ; ensuite, toutes les requêtes GitHub partent directement de votre iPad. L’omnibar IA, optionnel et ajouté plus tard, s’appuie sur un petit service Vysio qui ne reçoit jamais votre code ni vos jetons.
+La première décision de conception était la plus importante : Vysio ne stockerait jamais vos jetons GitHub sur un serveur que nous contrôlons. Votre jeton OAuth est stocké dans le trousseau d’Apple sur votre appareil, et vous pouvez verrouiller un espace de travail par Face ID. Notre serveur se contente de finaliser la connexion à GitHub et vous renvoie aussitôt le jeton ; ensuite, toutes les requêtes GitHub partent directement de votre iPad. L’omnibar IA, optionnel et ajouté plus tard, s’appuie sur un petit service Vysio qui ne reçoit jamais votre code ni vos jetons.
 
 Ce n'était pas une fonctionnalité. C'était une contrainte que nous nous sommes imposée avant d'écrire la moindre ligne de code.
 
