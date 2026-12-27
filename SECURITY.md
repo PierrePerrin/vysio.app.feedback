@@ -1,17 +1,15 @@
 # Security Policy
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-Please **do not** report security vulnerabilities through public GitHub issues.
+Please **don't** report security problems in public issues or discussions.
 
-If you discover a security issue, contact us privately at:
+Write to **support@vysio.app** instead, with "Security" in the subject, and include:
 
-- **security@vysio.app**
+- What the problem is, and what someone could do with it
+- The steps to reproduce it
+- Vysio's version, in **Settings › About**
 
-Please include:
-- A description of the vulnerability
-- Steps to reproduce
-- Potential impact
-- Any suggested remediation
+We'll confirm that we received it and keep you informed until it's fixed.
 
-We will acknowledge receipt as quickly as possible and work with you on responsible disclosure.
+This covers the Vysio app, vysio.app, and the [self-hosting templates](https://github.com/PierrePerrin/vysio.app.templates).
