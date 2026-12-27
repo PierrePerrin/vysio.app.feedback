@@ -2,132 +2,136 @@
 
   <img src="assets/vysio-icon.png" alt="Vysio app icon" width="128" />
 
-  # Vysio — Public Feedback, Issues & Discussions
+  # Vysio — Feedback, bugs and ideas
 
-  **A native, iPad-first developer browser for GitHub Codespaces and remote workspaces.**
+  **Vysio is a developer browser for iPhone and iPad.** This is where you report what's broken and say what's missing.
 
-  [![Waitlist](https://img.shields.io/badge/Waitlist-Join%20Early%20Access-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://vysio.app)
+  [![App Store](https://img.shields.io/badge/App%20Store-Download-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://apps.apple.com/app/id6755116840)
   [![Website](https://img.shields.io/badge/Website-vysio.app-111827?style=for-the-badge&logo=safari&logoColor=white)](https://vysio.app)
   [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](./LICENSE)
-  [![Twitter / X](https://img.shields.io/badge/X-%40vysio__app-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/vysio_app)
+  [![X](https://img.shields.io/badge/X-%40vysio__app-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/vysio_app)
 
   <br />
 
-  [📱 Website & Waitlist](https://vysio.app) • [🐛 Report a Bug](https://github.com/PierrePerrin/vysio.app.feedback/issues/new?template=bug_report.yml) • [✨ Suggest a Feature](https://github.com/PierrePerrin/vysio.app.feedback/discussions/new?category=ideas) • [💬 Discussions](https://github.com/PierrePerrin/vysio.app.feedback/discussions)
+  [🐛 Report a bug](https://github.com/PierrePerrin/vysio.app.feedback/issues/new?template=bug_report.yml) • [✨ Suggest a feature](https://github.com/PierrePerrin/vysio.app.feedback/discussions/new?category=ideas) • [💬 Ask a question](https://github.com/PierrePerrin/vysio.app.feedback/discussions) • [📝 What's new](https://vysio.app/en/changelog)
+
+  <br />
+
+  <img src="assets/vysio-web-inspector.webp" alt="Vysio's Web Inspector editing vysio.app on an iPad and an iPhone" width="90%" />
 
 </div>
 
 ---
 
-## 📸 Preview
+## 🛠️ How to share feedback
+
+- 🐛 **Something is broken** → [open a bug report](https://github.com/PierrePerrin/vysio.app.feedback/issues/new?template=bug_report.yml). Only one field is required.
+- ✨ **An idea** → [start a discussion in Ideas](https://github.com/PierrePerrin/vysio.app.feedback/discussions/new?category=ideas).
+- 💬 **A question, or anything else** → [Discussions](https://github.com/PierrePerrin/vysio.app.feedback/discussions).
+- 📱 **From the app** → **Settings › Help & Feedback › Send Feedback**.
+- 🔐 **A security problem** → [write to us privately](./SECURITY.md).
+
+> [!NOTE]
+> Messages sent from the app are published here as public issues, with your rating, your app version, your language and "iPhone" or "iPad". They don't carry your name or e-mail address, so we can't write back to you. If you'd like an answer, post here with your GitHub account. In both cases, leave out passwords, private addresses and anything personal.
+
+---
+
+## 💡 What Vysio does
+
+Vysio runs on iPhone and iPad, with iOS or iPadOS 18.6 or later.
+
+- 🌐 **A full browser**: tabs, private tabs, Reader, downloads, bookmarks and history synced through iCloud. It can be your default browser.
+- 🔎 **Web Inspector** *(Pro)*: the page's DOM, live CSS, console and network requests, on the iPad or iPhone itself.
+- 🤖 **Agent**: ask about the page you're reading, your tabs or your history. Free with Apple Intelligence on supported devices. With Pro, use your own Claude or OpenAI key, and let it use websites and change the page in front of you.
+- 🐙 **GitHub Codespaces**: create, start, stop and open them from a native dashboard.
+- 🔗 **Your own server** *(Pro)*: open `code-server` or another web IDE like an app, with VS Code's shortcuts.
+- ⌨️ **SSH terminals**: type an `ssh` command in the address bar, and the terminal opens in a tab.
+
+The free version includes one GitHub Codespace and one saved SSH server. **Vysio Pro** adds the features marked above, more Codespaces and servers, several windows on iPad, Face ID locking, Shortcuts and Keep Awake.
 
 <div align="center">
-  <img src="assets/vysio-browse.webp" alt="Vysio browser on iPad" width="32%" />
-  <img src="assets/vysio-web-inspector.webp" alt="Vysio Web Inspector on iPad" width="32%" />
-  <img src="assets/vysio-remote-ide.webp" alt="Remote IDE in Vysio on iPad" width="32%" />
-  <p><i>Current website screenshots: browsing, Web Inspector, and remote development.</i></p>
+  <img src="assets/vysio-remote-ide.webp" alt="VS Code in a Vysio tab on iPad" width="45%" />
+  <img src="assets/vysio-ssh-terminal.webp" alt="An SSH terminal in a Vysio tab on iPad" width="45%" />
 </div>
 
 ---
 
-## 💡 What is Vysio?
-
-Vysio combines a browser-first shell with GitHub Codespaces and remote development workspaces. The iPad is the primary target. An initial iPhone UI pass is in place, with device validation and remaining phone-specific work tracked in the [iPhone support checklist](https://github.com/PierrePerrin/vysio/blob/main/Docs/IPHONE_SUPPORT.md).
-
-### 🌟 Current App Features
-
-- 🌐 **Tabbed browser shell** — Websites, the workspace dashboard, and remote editors live side by side as tabs; the tab overview supports search and bulk actions.
-
-- 🐙 **GitHub Codespaces** — Sign in with GitHub, browse repositories and Codespaces, create workspaces, and start, stop, rename, or delete them.
-
-- 🔗 **Remote workspaces** — Open reachable HTTP or HTTPS URLs, including self-hosted `code-server` instances; use SSH terminal tabs and Codespace port previews.
-
-- 🛠️ **Developer tools** — Use the built-in Web Inspector for DOM, styles, console, and network debugging, plus the omnibar for navigation and workspace commands.
-
-- ⌨️ **iPad workflows** — Use hardware-keyboard shortcuts, trackpad input, fullscreen editing, and separate windows.
-
-- 🔄 **Session continuity** — Keep workspace sessions available between launches and track favorites and recently opened workspaces.
-
-- 🔐 **Privacy by design** — GitHub sign-in uses OAuth PKCE, tokens stay in Apple Keychain, and the app connects directly to GitHub without a Vysio backend.
-
----
-
-## 🛠️ How to Share Feedback & Get Help
-
-Use this repository to share feedback and help shape the future of Vysio:
-
-- 🐛 **Bug Reports** → [Open a Bug Report](https://github.com/PierrePerrin/vysio.app.feedback/issues/new?template=bug_report.yml)
-- ✨ **Feature Ideas** → [Start a feature discussion](https://github.com/PierrePerrin/vysio.app.feedback/discussions/new?category=ideas)
-- 💬 **Questions, open-ended ideas, and general feedback** → [Join GitHub Discussions](https://github.com/PierrePerrin/vysio.app.feedback/discussions)
-
-*Please search existing issues or discussions before posting.*
-
----
-
-## 🗺️ Development Status
-
-The app's current implementation status is maintained in the [Vysio feature backlog](https://github.com/PierrePerrin/vysio/blob/main/Docs/FEATURE_BACKLOG/README.md). iPhone-specific progress and outstanding device checks are tracked in the [iPhone support checklist](https://github.com/PierrePerrin/vysio/blob/main/Docs/IPHONE_SUPPORT.md).
-
-Use [Issues](https://github.com/PierrePerrin/vysio.app.feedback/issues) for bug reports and [Discussions](https://github.com/PierrePerrin/vysio.app.feedback/discussions) for feature ideas, questions, and general feedback.
-
----
-
-## 📚 Blog & Setup Guides
-
-Read our latest articles and technical guides directly in this repository:
-
-- 🚀 [**Introducing Vysio**](./blog/en/introducing-vysio.md) — Why we built a native iPad client for cloud IDEs.
-- ⌨️ [**Magic Keyboard & iPad Codespaces Setup**](./blog/en/magic-keyboard-ipad-codespaces-setup.md) — How to solve browser shortcut collisions.
-- 📱 [**GitHub Codespaces on iPad Guide**](./blog/en/github-codespaces-ipad-guide.md) — Step-by-step mobile cloud dev workflow.
-- 💡 [**Why We Built Vysio**](./blog/en/why-we-built-vysio.md) — The story behind desktop-class iPad dev tools.
-
-*(Available in English `blog/en/` and French `blog/fr/`)*
-
----
-
-## ❓ FAQ & Troubleshooting
+## ❓ Common questions
 
 <details>
-<summary><b>How do I connect my self-hosted code-server?</b></summary>
+<summary><b>How do I connect my own code-server?</b></summary>
 
-1. Ensure your `code-server` instance is reachable over **HTTPS**.
-2. Copy the full URL (e.g. `https://dev.yourdomain.com`).
-3. Open Vysio on iPhone or iPad and paste the workspace URL.
-4. Authenticate using your server’s configured auth/token flow.
+`code-server` is an open-source project by Coder that runs VS Code on your own machine and shows it in a browser. It isn't a Microsoft service. The [templates repository](https://github.com/PierrePerrin/vysio.app.templates#which-code-server) explains how it differs from Microsoft's offerings, and has setups ready to start with Docker.
 
-For private home-lab setups, we recommend using:
-- [Tailscale](https://tailscale.com) (private mesh VPN)
-- Cloudflare Tunnel (secure public ingress)
+1. Serve it over **HTTPS with a trusted certificate**. The [Tailscale template](https://github.com/PierrePerrin/vysio.app.templates/tree/main/templates/02-tailscale-mesh) does it without opening a port.
+2. In Vysio, go to **Settings › Accounts › Add Account › Custom Server** and enter the full address, for example `https://code.example.com`.
+3. Sign in with your server's own password or login.
 
-See the [self-hosting templates](https://github.com/PierrePerrin/vysio.app.templates) for ready-to-deploy setups.
+Custom servers are part of Vysio Pro.
 
 </details>
 
 <details>
-<summary><b>Are Magic Keyboard shortcuts supported?</b></summary>
+<summary><b>My code-server opens on a blank screen</b></summary>
 
-Yes. Vysio captures keyboard events natively on iPadOS, so common VS Code bindings such as `Cmd+Shift+P`, `Cmd+B`, and `Cmd+W` work reliably without browser interception.
+This is usually the connection, not the editor. iPadOS and iOS can block VS Code's live connection when the server is on plain `http://`, or when its certificate isn't trusted.
+
+- Use an `https://` address with a trusted certificate (Let's Encrypt, or Tailscale's HTTPS certificates).
+- With Tailscale, use the full `https://….ts.net` name, not the `100.x.y.z` address.
+- Still blank? [Open a bug report](https://github.com/PierrePerrin/vysio.app.feedback/issues/new?template=bug_report.yml) and say how the server is reached.
 
 </details>
 
 <details>
-<summary><b>Codespaces won’t load or reconnect reliably. What should I check?</b></summary>
+<summary><b>Which keyboard shortcuts reach VS Code?</b></summary>
 
-- Confirm your GitHub account has access to Codespaces.
-- Verify network connectivity and temporarily disable restrictive VPN/proxy rules.
-- Ensure your organization policies permit Codespaces usage.
-- Open a bug report and include reproduction steps, logs, or screenshots if available. For questions or general topics, use [Discussions](https://github.com/PierrePerrin/vysio.app.feedback/discussions).
+In Codespaces, on your own server, and on `vscode.dev` and `github.dev`, VS Code gets its own shortcuts: `Cmd+P`, `Cmd+Shift+P`, `Cmd+W`, `Cmd+N` and the rest. In a normal web tab, `Cmd+W` closes the tab, like in any browser. Hold `Cmd` to see Vysio's shortcuts.
+
+If typing or pasting stops working in the editor, press `Ctrl+Cmd+K` (**Restore Typing**) instead of reloading.
+
+</details>
+
+<details>
+<summary><b>How do I hide the toolbar?</b></summary>
+
+On iPad, press `Ctrl+Cmd+S`, and again to bring it back. Without a keyboard, swipe up with three fingers to hide it, and down to show it.
+
+</details>
+
+<details>
+<summary><b>My Codespace doesn't load, or disconnects</b></summary>
+
+- Check that your GitHub account, and your organization's policies, allow Codespaces.
+- If a repository's Codespaces are missing, sign out and back in from **Settings › Accounts**.
+- GitHub stops idle Codespaces after 30 minutes by default. You can change that in your GitHub settings.
+- iPadOS pauses apps in the background after a while, and the editor then has to reconnect. Keep Awake (Pro) keeps the screen on while a workspace is open.
+
+</details>
+
+<details>
+<summary><b>What happens to my GitHub token?</b></summary>
+
+It stays in the Apple Keychain on your device. When you sign in, Vysio's server finishes the exchange with GitHub and hands the token back without storing it. After that, your device talks to GitHub directly. More in the [privacy policy](https://vysio.app/en/privacy).
 
 </details>
 
 ---
 
-## 🤝 Community Guidelines
+## 📚 Guides
 
-Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening issues. Keep issues and [discussions](https://github.com/PierrePerrin/vysio.app.feedback/discussions) respectful, constructive, and focused on improving Vysio.
+- [GitHub Codespaces on iPad](./blog/en/github-codespaces-ipad-guide.md)
+- [Magic Keyboard and Codespaces setup](./blog/en/magic-keyboard-ipad-codespaces-setup.md)
+- [Introducing Vysio](./blog/en/introducing-vysio.md)
+- [Why we built Vysio](./blog/en/why-we-built-vysio.md)
+
+These four are also in French, in [`blog/fr/`](./blog/fr). All the articles are on [vysio.app](https://vysio.app/en/blog).
 
 ---
+
+## 🤝 Before you post
+
+Please read [CONTRIBUTING.md](./CONTRIBUTING.md), and be kind to each other.
 
 ## 📄 License
 
-Content and documentation in this repository are licensed under the [MIT License](./LICENSE).
+The content of this repository is under the [MIT License](./LICENSE).
