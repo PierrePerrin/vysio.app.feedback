@@ -45,7 +45,7 @@ So we built it.
 
 **Your tokens stay on your iPad.**
 
-The first design decision was the most important: Vysio would never store your GitHub tokens on a server we control. Your OAuth token lives in the Apple Keychain on your device, and you can lock the app behind Face ID. Our server only completes the GitHub sign-in and hands the token straight back; after that, every GitHub request goes directly from your iPad. The optional AI omnibar, added later, uses a small Vysio service that never receives your code or tokens.
+The first design decision was the most important: Vysio would never store your GitHub tokens on a server we control. Your OAuth token lives in the Apple Keychain on your device, and you can lock a workspace behind Face ID. Our server only completes the GitHub sign-in and hands the token straight back; after that, every GitHub request goes directly from your iPad. The optional AI omnibar, added later, uses a small Vysio service that never receives your code or tokens.
 
 This was not a feature. It was a constraint we imposed on ourselves before writing a single line of code.
 

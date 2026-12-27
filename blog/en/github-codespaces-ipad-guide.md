@@ -1,6 +1,7 @@
 ---
 title: "GitHub Codespaces on iPad: Complete Setup Guide"
 date: "2026-06-07"
+updated: "2026-12-27"
 description: "Step-by-step: set up GitHub Codespaces, connect from your iPad, and work around the browser limitations that make iPadOS coding awkward."
 author: "Pierre Perrin"
 readTime: "7 min read"
@@ -15,7 +16,7 @@ GitHub Codespaces is one of the better ways to code from an iPad because the iPa
 > **Quick Summary:**
 > - **Architecture**: Remote cloud container (Linux, Docker, full terminal) accessed via iPad.
 > - **Primary Challenge**: Safari on iPadOS hijacks shortcuts (`Cmd+W` closes browser tabs) and sleeps background connections.
-> - **Optimal Solution**: Use **Vysio** (native iPadOS client) or a dedicated web container to gain full fullscreen focus, hardware shortcut passthrough, and Face ID token security.
+> - **Optimal Solution**: Use **Vysio**, a browser made for this: VS Code fills the screen, shortcuts reach the editor, and your GitHub token stays in the Keychain.
 
 That sounds simple. The rough part is the last mile: Safari, keyboard shortcuts, screen sleep, and session handling. This guide walks through a practical setup for Codespaces on iPad and where a native client like Vysio helps.
 
@@ -34,7 +35,7 @@ Your iPad becomes the screen and keyboard. The Codespace does the heavy lifting.
 
 ## Prerequisites
 
-- A GitHub account (free tier includes 60 core-hours per month)
+- A GitHub account (the free plan includes 120 core-hours a month: 60 hours on a 2-core machine)
 - An iPad running iPadOS 18.6 or later
 - An external keyboard (strongly recommended — the on-screen keyboard will frustrate you)
 - Vysio installed from the App Store if you want the native iPad workflow described below
@@ -55,14 +56,14 @@ Machine types range from 2 to 32 cores. Larger machines cost more core-hours, so
 
 ## Step 2: Configure Your Development Container
 
-A `devcontainer.json` file at the root of your repository tells Codespaces what tools to install automatically. Without one, you get a blank Ubuntu container and have to install everything manually each time.
+A `devcontainer.json` file, in a `.devcontainer` folder of your repository, tells Codespaces what tools to install automatically. Without one, you get a blank Ubuntu container and have to install everything manually each time.
 
 Here is a minimal example for a Node.js project:
 
 ```json
 {
   "name": "Node.js",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   "postCreateCommand": "npm install",
   "customizations": {
     "vscode": {
@@ -75,7 +76,7 @@ Here is a minimal example for a Node.js project:
 }
 ```
 
-Commit this file, then the next Codespace you create from this repository can start with Node 20, your npm dependencies installed, and your preferred extensions ready.
+Commit this file, then the next Codespace you create from this repository can start with Node 24, your npm dependencies installed, and your preferred extensions ready.
 
 The [Dev Container specification](https://containers.dev) has pre-built images for most languages and frameworks. You rarely need to write a custom Dockerfile.
 
@@ -99,7 +100,7 @@ These issues are not Safari bugs. They are normal browser behavior showing up in
 
 Vysio is a native app for iPhone and iPad, built for this use case. It wraps Codespaces in a configured `WKWebView` and adds the native pieces Safari does not provide for this workflow.
 
-**Install Vysio** from the App Store (link on the Vysio homepage) and sign in with your GitHub account using the OAuth flow. Your token is stored in the Apple Keychain, encrypted and locked behind Face ID.
+**Install Vysio** from the App Store (link on the Vysio homepage) and sign in with your GitHub account using the OAuth flow. Your token stays in the Apple Keychain, on your device.
 
 **Open your Codespace** by selecting it from the native dashboard. Vysio lists all your Codespaces with their current status — running, stopped, or starting — and lets you start and stop them without opening a browser.
 
@@ -112,7 +113,7 @@ Once your Codespace opens in Vysio's editor view:
 
 Those shortcuts pass directly to VS Code without being intercepted by the browser.
 
-The screen stays on while a workspace is active. A long build can keep running while you read documentation or check an API reference, and you can come back to the same connected terminal.
+With **Keep Screen Awake** (Vysio Pro), the screen stays on while a workspace is open. A long build can keep running while you read documentation or check an API reference, and you can come back to the same connected terminal.
 
 ## Step 5: Optimize Your Workflow
 
@@ -132,7 +133,7 @@ Stop your Codespace when you finish working to avoid burning core-hours. GitHub 
 
 ### Manage Costs
 
-GitHub's free plan includes a monthly allowance of core-hours and storage. For occasional use, it may be enough; for daily work, it is worth checking your billing settings before you leave a larger Codespace running all afternoon.
+GitHub's free plan includes 120 core-hours and 15 GB of storage a month. For occasional use, it may be enough; for daily work, it is worth checking your billing settings before you leave a larger Codespace running all afternoon.
 
 Stop your Codespace when you finish working, and set a sensible idle timeout in GitHub. Larger machines are useful, but they consume the allowance faster.
 

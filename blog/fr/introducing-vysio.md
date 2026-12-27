@@ -1,6 +1,7 @@
 ---
 title: "Découvrez Vysio : le navigateur des développeurs sur iPad"
 date: "2026-06-21"
+updated: "2026-12-27"
 description: "Découvrez le navigateur conçu pour les développeurs sur iPad, avec navigation de bureau, omnibar, inspecteur web et espaces de travail distants."
 author: "Pierre Perrin"
 readTime: "4 min de lecture"
@@ -12,7 +13,7 @@ readTime: "4 min de lecture"
 
 J'ai longtemps essayé d'utiliser l'iPad comme vraie machine de développement. Le matériel n'était pas le problème : une puce Apple Silicon, un bel écran, un Magic Keyboard et une bonne connexion suffisent largement quand le calcul tourne ailleurs.
 
-Le web contient déjà une grande partie de l'environnement du développeur : documentation, tableaux de bord, outils locaux, serveurs de prévisualisation, GitHub Codespaces, Gitpod et instances `code-server`. Sur iPad, il manquait un navigateur pensé pour ce travail plutôt que pour la simple consultation.
+Le web contient déjà une grande partie de l'environnement du développeur : documentation, tableaux de bord, outils locaux, serveurs de prévisualisation, GitHub Codespaces et instances `code-server`. Sur iPad, il manquait un navigateur pensé pour ce travail plutôt que pour la simple consultation.
 
 C'est précisément là que **Vysio** intervient.
 
@@ -47,10 +48,10 @@ Vysio configure sa couche WebKit pour que les raccourcis courants arrivent dans 
 Lorsque vous travaillez dans un espace, Vysio empêche l'iPad de se mettre en veille. Vos compilations longues se terminent sans interruption et vos connexions WebSocket restent stables. L'écran toujours allumé fait partie de Vysio Pro.
 
 ### Identifiants dans le Trousseau Apple
-Vos jetons GitHub sont stockés dans le Trousseau d’accès Apple, protégés par Face ID, Touch ID ou le code de l’iPad. Le serveur de Vysio se contente de finaliser la connexion à GitHub, sans jamais conserver votre jeton ; ensuite, Vysio communique directement avec les API de GitHub depuis votre appareil.
+Votre jeton GitHub reste dans le trousseau Apple, sur votre appareil. Le serveur de Vysio se contente de finaliser la connexion à GitHub, sans jamais conserver votre jeton ; ensuite, Vysio communique directement avec les API de GitHub depuis votre appareil.
 
-### Des espaces de travail distants quand vous en avez besoin
-GitHub Codespaces, Gitpod, les instances `code-server` auto-hébergées, `vscode.dev` et `github.dev` côtoient vos onglets web habituels, sans accaparer toute l'application. Ouvrez un espace pour coder, inspectez la page produite, puis organisez vos onglets et fenêtres avec Stage Manager ou un écran externe.
+## Des espaces de travail distants quand vous en avez besoin
+GitHub Codespaces, les instances `code-server` auto-hébergées, `vscode.dev` et `github.dev` côtoient vos onglets web habituels, sans accaparer toute l'application. Ouvrez un espace pour coder, inspectez la page produite, puis organisez vos onglets et fenêtres avec Stage Manager ou un écran externe.
 
 ---
 

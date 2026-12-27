@@ -1,6 +1,7 @@
 ---
 title: "Magic Keyboard et GitHub Codespaces sur iPad"
 date: "2026-05-31"
+updated: "2026-12-27"
 description: "Configurez un flux de dev iPad avec GitHub Codespaces, Magic Keyboard et des raccourcis clavier qui fonctionnent réellement dans votre éditeur de code."
 author: "Pierre Perrin"
 readTime: "6 min de lecture"
@@ -24,7 +25,7 @@ Souvent l'option la plus propre si vous possédez un iPad Pro. Il se connecte vi
 
 Pour le développement, l'avantage clé est qu'il dispose d'un ensemble complet de touches modificatrices — `Cmd`, `Option`, `Control`, `Shift` — et elles se comportent exactement comme vous l'attendriez d'un clavier Mac. Les touches de fonction sont disponibles via des combinaisons `Fn`.
 
-La seule omission vraiment gênante pour les développeurs est l'absence d'une touche `Escape` dédiée. En mode Vim ou dans un terminal, `Escape` sert en permanence. Vous pouvez remapper `Caps Lock` vers `Escape` dans les Réglages iPadOS sous **Général → Clavier → Clavier matériel → Touches de modification**.
+Une touche à vérifier avant d'acheter : `Échap`. En mode Vim ou dans un terminal, elle sert en permanence. Les Magic Keyboard pour iPad Pro sortis depuis 2024 l'ont, dans une rangée de touches de fonction ; les plus anciens, non. Sur ceux-là, `Verr. Maj` peut la remplacer : **Réglages → Général → Clavier → Clavier physique → Touches de modification**.
 
 ### Apple Magic Keyboard (universel)
 
@@ -55,13 +56,13 @@ Les raccourcis qu'ils réclament sont exactement ceux que vous utilisez le plus 
 | `Cmd + P` | Boîte de dialogue d'impression | Ouvrir le sélecteur de fichiers |
 | `Cmd + W` | Fermer l'onglet du navigateur | Fermer l'onglet de l'éditeur |
 | `Cmd + N` | Nouvelle fenêtre du navigateur | Nouveau fichier |
-| `Cmd + ,` | (variable) | Ouvrir les réglages |
+| `Cmd + F` | Rechercher dans la page | Rechercher dans le fichier |
 
 Ce n'est pas un bug VS Code. Safari se comporte comme prévu. Il ne sait simplement pas que vous voulez coder.
 
 ## La solution : transfert natif des raccourcis clavier avec Vysio
 
-Vysio résout ce problème au niveau de la couche WebKit. Au lieu d'exécuter VS Code dans Safari, Vysio l'encapsule dans un `WKWebView` personnalisé configuré pour supprimer l'interception des raccourcis au niveau système. Les événements clavier passent directement au contenu web avant qu'iPadOS puisse agir dessus.
+Vysio est un navigateur qui laisse ces touches tranquilles. Quand l'onglet devant vous est un espace de travail, les raccourcis vont droit à VS Code au lieu de servir au navigateur.
 
 Après avoir installé Vysio et ouvert votre Codespace via l'application, les raccourcis courants fonctionnent comme prévu :
 
@@ -83,7 +84,7 @@ Une fois que le transfert des raccourcis fonctionne, concentrez-vous sur ceux-ci
 - `Cmd + B` — Basculer la barre latérale
 - `` Ctrl + ` `` — Basculer le terminal intégré
 - `Cmd + Shift + F` — Rechercher dans tous les fichiers
-- `` ` `` — Basculer entre les groupes d'éditeurs
+- `Cmd + \` — Couper l'éditeur en deux
 
 ### Édition
 - `Cmd + D` — Sélectionner la prochaine occurrence du mot courant
@@ -110,7 +111,7 @@ Si vous utilisez le Magic Keyboard avec trackpad, ces gestes accélèrent la nav
 - **Défilement à deux doigts** dans l'explorateur de fichiers pour naviguer rapidement
 - **Cliquer et glisser** pour sélectionner du code — plus précis que la sélection tactile
 - **Clic à deux doigts (clic droit)** pour les menus contextuels dans la marge de l'éditeur
-- **Balayage à trois doigts vers le haut** pour voir toutes les fenêtres ouvertes (App Exposé)
+- **Balayage à trois doigts vers le haut, puis pause** pour voir toutes les fenêtres ouvertes (sélecteur d'app)
 
 Le pointeur d'iPadOS 17+ est assez bon pour travailler au quotidien. Il ne se comporte pas exactement comme celui de macOS — les états de survol sont un peu différents, certains éléments d'interface restent pensés pour le tactile — mais ce n'est plus le point faible de la configuration.
 
@@ -127,9 +128,9 @@ Vous pouvez sauvegarder cette disposition en utilisant la fonctionnalité "Profi
 
 ## Écran externe
 
-L'iPad Pro prend en charge les écrans externes via USB-C. Si vous connectez un moniteur, vous obtenez un deuxième écran dans Stage Manager. Vysio s'exécute dans sa propre fenêtre Stage Manager, donc vous pouvez garder VS Code sur l'écran externe et utiliser l'écran intégré de l'iPad pour la documentation, le terminal ou les aperçus web.
+L'iPad Pro prend en charge les écrans externes via USB-C. Activez le mode fenêtré ou Stage Manager, et le moniteur devient un deuxième écran. Tirez un onglet hors de Vysio, et il a sa propre fenêtre (Vysio Pro) : VS Code sur le moniteur, la documentation, un terminal ou un aperçu sur l'iPad.
 
-C'est là que la configuration iPad Pro cesse de ressembler à un compromis de tablette. L'écran externe peut fonctionner à sa résolution native (jusqu'à 6K sur Apple Studio Display), le trackpad contrôle les deux écrans, et Vysio maintient votre Codespace actif pendant la session.
+C'est là que la configuration iPad Pro cesse de ressembler à un compromis de tablette. L'écran externe garde sa résolution native (5K sur un Studio Display), le trackpad contrôle les deux écrans, et chaque fenêtre reste connectée à votre Codespace.
 
 ## Une dernière chose
 
