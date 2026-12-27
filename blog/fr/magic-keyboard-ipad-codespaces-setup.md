@@ -1,11 +1,14 @@
 ---
-title: "Magic Keyboard + iPad + GitHub Codespaces : le guide de configuration du développeur"
+title: "Magic Keyboard et GitHub Codespaces sur iPad"
 date: "2026-05-31"
-description: "Comment configurer un flux de développement iPad centré sur le clavier avec GitHub Codespaces, des claviers physiques et des raccourcis qui arrivent vraiment dans l'éditeur."
-image: "/vysio-ipad-editor.png"
+description: "Configurez un flux de dev iPad avec GitHub Codespaces, Magic Keyboard et des raccourcis clavier qui fonctionnent réellement dans votre éditeur de code."
 author: "Pierre Perrin"
 readTime: "6 min de lecture"
 ---
+
+> Lire cet article sur le site de Vysio : [vysio.app/fr/blog/magic-keyboard-ipad-codespaces-setup](https://vysio.app/fr/blog/magic-keyboard-ipad-codespaces-setup). Ceci en est une copie.
+
+> **Astuce :** Envie que vos raccourcis clavier fonctionnent enfin ? [Vysio](https://vysio.app/fr/features/remote-ide) ouvre GitHub Codespaces et VS Code sur iPad avec ⌘W, ⌘P et ⌘⇧P envoyés directement à votre éditeur, plus un inspecteur web intégré. [Télécharger gratuitement Vysio sur l’App Store](https://apps.apple.com/app/id6755116840).
 
 Si vous codez sur iPad, vous savez déjà que le clavier peut vite devenir compliqué. iPadOS gère les entrées clavier différemment de macOS, et les éditeurs cloud comme VS Code ajoutent une couche par-dessus. Le plus difficile n'est pas de taper du code. C'est de faire arriver les raccourcis que vous utilisez toute la journée dans l'éditeur, au lieu du système ou du navigateur.
 
@@ -21,13 +24,13 @@ Souvent l'option la plus propre si vous possédez un iPad Pro. Il se connecte vi
 
 Pour le développement, l'avantage clé est qu'il dispose d'un ensemble complet de touches modificatrices — `Cmd`, `Option`, `Control`, `Shift` — et elles se comportent exactement comme vous l'attendriez d'un clavier Mac. Les touches de fonction sont disponibles via des combinaisons `Fn`.
 
-La seule omission vraiment gênante pour les développeurs est l'absence d'une touche `Escape` dédiée. En mode Vim ou dans un terminal, `Escape` sert en permanence. Vous pouvez remapper `Caps Lock` vers `Escape` dans les Réglages iPadOS sous **Général → Clavier → Clavier physique → Touches de modification**.
+La seule omission vraiment gênante pour les développeurs est l'absence d'une touche `Escape` dédiée. En mode Vim ou dans un terminal, `Escape` sert en permanence. Vous pouvez remapper `Caps Lock` vers `Escape` dans les Réglages iPadOS sous **Général → Clavier → Clavier matériel → Touches de modification**.
 
 ### Apple Magic Keyboard (universel)
 
 Le Magic Keyboard autonome se connecte via Bluetooth et fonctionne avec n'importe quel iPad. Il propose une disposition complète et reste familier si vous utilisez déjà un clavier Mac. Le compromis : une petite latence de connexion Bluetooth au démarrage et pas de trackpad.
 
-Pour une configuration de bureau, il est excellent. Pour une utilisation mobile, vous perdez le support intégré des claviers folio.
+Pour une configuration de bureau, il est excellent. Pour une utilisation mobile, vous perdez l'intégration d'un clavier folio.
 
 ### Logitech MX Keys Mini for Mac
 
@@ -51,7 +54,6 @@ Les raccourcis qu'ils réclament sont exactement ceux que vous utilisez le plus 
 |-----------|---------------------|-------------------------------|
 | `Cmd + P` | Boîte de dialogue d'impression | Ouvrir le sélecteur de fichiers |
 | `Cmd + W` | Fermer l'onglet du navigateur | Fermer l'onglet de l'éditeur |
-| `Cmd + T` | Nouvel onglet du navigateur | Nouveau terminal |
 | `Cmd + N` | Nouvelle fenêtre du navigateur | Nouveau fichier |
 | `Cmd + ,` | (variable) | Ouvrir les réglages |
 
@@ -65,7 +67,7 @@ Après avoir installé Vysio et ouvert votre Codespace via l'application, les ra
 
 - `Cmd + P` → sélecteur de fichiers VS Code
 - `Cmd + W` → ferme l'onglet éditeur actif
-- `Cmd + T` → nouveau panneau terminal
+- `` Ctrl + ` `` → affiche ou masque le terminal intégré
 - `Cmd + N` → nouveau fichier sans titre
 - `Cmd + Shift + P` → palette de commandes
 
@@ -131,8 +133,8 @@ C'est là que la configuration iPad Pro cesse de ressembler à un compromis de t
 
 ## Une dernière chose
 
-Rien de tout cela ne nécessite un iPad haut de gamme. Le calcul de développement se passe dans le Codespace, pas sur votre iPad. Un iPad Pro 2016 ferait tourner Vysio et afficherait VS Code tout aussi bien qu'un M4, à condition qu'il supporte iPadOS 17.
+Rien de tout cela ne nécessite un iPad haut de gamme. Les calculs se font dans le Codespace, pas sur votre iPad. Tout iPad compatible avec iPadOS 18.6 peut faire tourner Vysio, et un modèle plus ancien affiche VS Code presque aussi bien qu'un M4, puisque le gros du travail se fait à distance.
 
-Le clavier compte plus que la puce. Choisissez-en un qui vous convient, faites fonctionner les raccourcis, puis ajustez l'espace de travail autour de ça.
+Le clavier compte plus que la puce. Choisissez-en un qui vous convient, faites fonctionner les raccourcis, puis organisez votre espace de travail en conséquence.
 
-Si vous voulez essayer la configuration complète, rejoignez la bêta Vysio depuis la page d'accueil.
+Si vous voulez essayer la configuration complète, [téléchargez Vysio](https://apps.apple.com/app/id6755116840) depuis l’App Store.

@@ -1,11 +1,14 @@
 ---
-title: "Why we built Vysio: the iPad developer experience deserved better"
+title: "Why We Built Vysio: A Developer Browser for iPad"
 date: "2026-06-14"
-description: "The story behind Vysio: why coding from iPad kept almost working, where the browser got in the way, and why we decided to build a native client."
-image: "/vysio-ipad-editor.png"
+description: "The story behind Vysio: why developer work on iPad kept almost working, and why we built a browser with inspection, commands, and remote workspaces."
 author: "Pierre Perrin"
 readTime: "5 min read"
 ---
+
+> Read this article on the Vysio website: [vysio.app/en/blog/why-we-built-vysio](https://vysio.app/en/blog/why-we-built-vysio). This is a copy of it.
+
+> **Update:** Vysio is now a developer browser for iPhone and iPad, with a built-in Web Inspector alongside its remote IDE support. [Read why Vysio is becoming a developer browser](https://vysio.app/en/blog/why-vysio-is-becoming-a-developer-browser).
 
 There is a specific kind of frustration that only developers know: when the right tool almost exists.
 
@@ -40,36 +43,36 @@ So we built it.
 
 ## The Decisions That Shaped Vysio
 
-**No backend. Ever.**
+**Your tokens stay on your iPad.**
 
-The first design decision was the most important: Vysio would never touch your GitHub tokens on a server we control. Your OAuth token lives in the Apple Keychain on your device, locked behind Face ID. Connections to GitHub's API are made directly from your iPad. We have no servers that could be compromised, no databases that could leak your credentials.
+The first design decision was the most important: Vysio would never store your GitHub tokens on a server we control. Your OAuth token lives in the Apple Keychain on your device, and you can lock the app behind Face ID. Our server only completes the GitHub sign-in and hands the token straight back; after that, every GitHub request goes directly from your iPad. The optional AI omnibar, added later, uses a small Vysio service that never receives your code or tokens.
 
 This was not a feature. It was a constraint we imposed on ourselves before writing a single line of code.
 
-**WKWebView configured for developers, not for consumers.**
+**A browser configured for developers, not just consumers.**
 
-The second decision was technical. We did not want a thin wrapper that just opens a URL. We configured a `WKWebView` layer so editor shortcuts reach the web content instead of being swallowed by Safari-style commands. `Cmd + W`, `Cmd + P`, `Cmd + T`, `Cmd + N` — they pass through to your editor.
+The second decision was technical. We did not want a thin wrapper that just opens a URL. We built a real browser shell with tabs, desktop-style navigation, an omnibar for URLs and commands, and a built-in Web Inspector. Its `WKWebView` layer is still configured so editor shortcuts reach remote workspaces instead of being swallowed by Safari-style commands.
 
 **Screen awake, connection alive.**
 
 We implemented a screen wake lock so Vysio keeps your iPad display on while a workspace is open. Long compilations and long test runs no longer depend on you tapping the screen every few minutes.
 
-**Native dashboard, not a browser tab.**
+**Remote workspaces as a first-class browser workflow.**
 
-The Codespaces management experience — listing your workspaces, seeing their state, starting and stopping them — happens in a native SwiftUI interface. You see your Codespaces when you open the app, with their current status, before opening an editor.
+The Codespaces management experience — listing your workspaces, seeing their state, starting and stopping them — happens in a native SwiftUI interface. But Codespaces are one part of Vysio: documentation, dashboards, preview servers, and the pages you are building live in the same developer-focused browser.
 
-## What Vysio Is Not
+## What Vysio Became
 
-We are frequently asked: "Can Vysio run a local code-server?" or "Does it have a built-in terminal?" The answer is no, and intentionally so.
+Vysio began with a focused question: how can remote development environments feel native on iPad? Solving it exposed a broader need. Developers also need to browse documentation, open local tools, inspect pages, edit CSS, watch network requests, and run commands without switching among unrelated apps.
 
-Vysio is a native client for remote development environments. The compute lives in the cloud. Vysio is the window through which you access it, and it makes that window as clean and reliable as possible on iPad.
+Today, Vysio is a developer browser first. Its built-in Web Inspector and omnibar make everyday browsing part of the development loop, while native Codespaces management and support for remote IDEs remain important differentiators.
 
-We are not trying to replicate a Mac. We are trying to make the iPad work properly with the tools developers already use.
+We are not trying to replicate a Mac. We are making the web on iPad work properly with the tools developers already use.
 
 ## Where We Are Now
 
-Vysio is in private beta. The most useful feedback so far has been simple: once the browser stops stealing shortcuts and dropping the connection, coding on iPad starts to feel normal.
+During testing, the most useful feedback so far has been simple: once the browser stops stealing shortcuts and dropping the connection, coding on iPad starts to feel normal.
 
-We are preparing for a public TestFlight release followed by an App Store submission. If you want to be among the first to try it, join the waitlist on our homepage.
+Vysio is now available on the App Store. If you want to be among the first to try it, [download Vysio free on the App Store](https://apps.apple.com/app/id6755116840).
 
 The iPad developer experience deserved better. That is what Vysio is for.

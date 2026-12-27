@@ -1,11 +1,14 @@
 ---
-title: "Magic Keyboard + iPad + GitHub Codespaces: the developer's setup guide"
+title: "Magic Keyboard & GitHub Codespaces iPad Setup"
 date: "2026-05-31"
 description: "How to set up a keyboard-first iPad development workflow with GitHub Codespaces, hardware keyboards, and shortcuts that actually reach your editor."
-image: "/vysio-ipad-editor.png"
 author: "Pierre Perrin"
 readTime: "6 min read"
 ---
+
+> Read this article on the Vysio website: [vysio.app/en/blog/magic-keyboard-ipad-codespaces-setup](https://vysio.app/en/blog/magic-keyboard-ipad-codespaces-setup). This is a copy of it.
+
+> **Tip:** Want your keyboard shortcuts to just work? [Vysio](https://vysio.app/en/features/remote-ide) opens GitHub Codespaces and VS Code on iPad with ⌘W, ⌘P and ⌘⇧P going straight to your editor, plus a built-in Web Inspector. [Download Vysio free on the App Store](https://apps.apple.com/app/id6755116840).
 
 If you code on iPad, you already know the keyboard situation is complicated. iPadOS handles keyboard input differently from macOS, and cloud editors like VS Code add another layer on top. The hard part is not typing code. It is getting the shortcuts you use all day to reach the editor instead of the system or the browser.
 
@@ -51,7 +54,6 @@ The shortcuts they claim are exactly the ones you use most:
 |----------|---------------------|------------------------|
 | `Cmd + P` | Print dialog | Open file finder |
 | `Cmd + W` | Close browser tab | Close editor tab |
-| `Cmd + T` | New browser tab | New terminal |
 | `Cmd + N` | New browser window | New file |
 | `Cmd + ,` | (varies) | Open settings |
 
@@ -65,7 +67,7 @@ After installing Vysio and opening your Codespace through it, the common editor 
 
 - `Cmd + P` → VS Code file finder
 - `Cmd + W` → closes the active editor tab
-- `Cmd + T` → new terminal panel
+- `` Ctrl + ` `` → toggles the integrated terminal
 - `Cmd + N` → new untitled file
 - `Cmd + Shift + P` → command palette
 
@@ -131,8 +133,8 @@ This is where the iPad Pro setup starts to feel less like a tablet compromise. T
 
 ## One Last Thing
 
-None of this requires a high-end iPad. The development compute happens in the Codespace, not on your iPad. A 2016 iPad Pro would run Vysio and render VS Code just as well as an M4, assuming it supports iPadOS 17.
+None of this requires a high-end iPad. The development compute happens in the Codespace, not on your iPad. Any iPad that runs iPadOS 18.6 can run Vysio, and an older model renders VS Code nearly as well as an M4, because the heavy lifting happens remotely.
 
 The keyboard matters more than the chip. Pick one that feels right, get the shortcuts working, and then tune the workspace around that.
 
-If you want to try the full setup, join the Vysio beta from the homepage.
+If you want to try the full setup, [download Vysio](https://apps.apple.com/app/id6755116840) from the App Store.
