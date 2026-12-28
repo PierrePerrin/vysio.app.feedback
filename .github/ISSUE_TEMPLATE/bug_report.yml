@@ -50,7 +50,7 @@ body:
     attributes:
       label: Device and app version (optional)
       description: Vysio's version is in Settings › About.
-      placeholder: "iPad Air M3, iPadOS 27.1, Vysio 1.5.0"
+      placeholder: "iPad Air M3, iPadOS 27.1, Vysio 1.6.0"
 
   - type: textarea
     id: attachments

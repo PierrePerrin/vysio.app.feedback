@@ -17,7 +17,7 @@
 
   <br />
 
-  <img src="assets/vysio-web-inspector.webp" alt="Vysio's Web Inspector editing vysio.app on an iPad and an iPhone" width="90%" />
+  <img src="assets/vysio-web-inspector.webp" alt="Vysio's Web Inspector under a web page, on an iPad and an iPhone" width="90%" />
 
 </div>
 
@@ -32,7 +32,7 @@
 - 🔐 **A security problem** → [write to us privately](./SECURITY.md).
 
 > [!NOTE]
-> Messages sent from the app are published here as public issues, with your rating, your app version, your language and "iPhone" or "iPad". They don't carry your name or e-mail address, so we can't write back to you. If you'd like an answer, post here with your GitHub account. In both cases, leave out passwords, private addresses and anything personal.
+> Messages sent from the app are published here as public issues, with your rating, your app version, your language and "iPhone" or "iPad". They don't carry your name or e-mail address, so we can't write back to you. If you'd like an answer, post here with your GitHub account, or choose **Write an Email** on the same screen. In both cases, leave out passwords, private addresses and anything personal.
 
 ---
 
@@ -42,10 +42,10 @@ Vysio runs on iPhone and iPad, with iOS or iPadOS 18.6 or later.
 
 - 🌐 **A full browser**: tabs, private tabs, Reader, downloads, bookmarks and history synced through iCloud. It can be your default browser.
 - 🔎 **Web Inspector** *(Pro)*: the page's DOM, live CSS, console and network requests, on the iPad or iPhone itself.
-- 🤖 **Agent**: ask about the page you're reading, your tabs or your history. Free with Apple Intelligence on supported devices. With Pro, use your own Claude or OpenAI key, and let it use websites and change the page in front of you.
+- 🤖 **Agent**: ask about the page you're reading, your tabs, your history or an error in a terminal. Free with Apple Intelligence on supported devices. With Pro, use your own key (Claude, OpenAI, Gemini, OpenRouter, Mistral, Grok or DeepSeek) or your own server, such as Ollama or LM Studio, and let it use websites and change the page in front of you.
 - 🐙 **GitHub Codespaces**: create, start, stop and open them from a native dashboard.
 - 🔗 **Your own server** *(Pro)*: open `code-server` or another web IDE like an app, with VS Code's shortcuts.
-- ⌨️ **SSH terminals**: type an `ssh` command in the address bar, and the terminal opens in a tab.
+- ⌨️ **SSH terminals**: type an `ssh` command in the address bar, and the terminal opens in a tab. Run Claude Code there, and the tab shows whether it's working, waiting for you or finished. Paste or drop a photo or a file to send it to your server.
 
 The free version includes one GitHub Codespace and one saved SSH server. **Vysio Pro** adds the features marked above, more Codespaces and servers, several windows on iPad, a Face ID lock for each workspace, Shortcuts and Keep Awake.
 
@@ -78,6 +78,7 @@ This is usually the connection, not the editor. iPadOS and iOS can block VS Code
 
 - Use an `https://` address with a trusted certificate (Let's Encrypt, or Tailscale's HTTPS certificates).
 - With Tailscale, use the full `https://….ts.net` name, not the `100.x.y.z` address.
+- Since Vysio 1.6, a local or Tailscale address typed on its own, like `nas.local:8080`, opens over `http://`. That's fine for a web page, but the editor's clipboard and some extensions need HTTPS.
 - Still blank? [Open a bug report](https://github.com/PierrePerrin/vysio.app.feedback/issues/new?template=bug_report.yml) and say how the server is reached.
 
 </details>
